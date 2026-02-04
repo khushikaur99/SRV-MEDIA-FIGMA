@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Expo Hero Section - Responsive</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    /* ================= HERO OVERLAY ================= */
+    .hero-overlay {
+      background: linear-gradient(135deg, #0b0035, #1a025c, #60039e, #4f2274);
+      padding: 0rem 1rem 3rem;
+      color: #fff;
+      height: 520px;
+      overflow-x: auto;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.2fr 0.8fr;
+      gap: 0rem;
+      align-items: center;
+      height: 100%;
+    }
+
+    /* LEFT CONTENT */
+    .hero-left {
+      margin-left: -1rem;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(0.95rem, 2.7vw, 2.4rem);
+      font-weight: 545;
+      color: #f7d28b;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-left h2 {
+      font-size: clamp(0.85rem, 3.2vw, 3.6rem);
+      font-weight: 590;
+      color: #f7d28b;
+      margin-top: 0;
+    }
+
+    .hero-left p {
+      font-size: 1.3rem;
+      margin-top: 0.6rem;
+      opacity: 0.9;
+      color: #f7d28b;
+    }
+
+    /* ================= EVENT PILL ================= */
+    .event-pill {
+      margin-top: 1.8rem;
+      margin-right: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: 999px;
+      background:
+        linear-gradient(#f7d28b, #f7d28b) padding-box,
+        linear-gradient(135deg, #ffd98a, #e6a74a) border-box;
+      border: 2px solid transparent;
+      color: #2d0a55;
+      font-size: 0.98rem;
+    }
+
+    .event-pill__left,
+    .event-pill__right {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .event-pill strong {
+      font-weight: 750;
+      font-size: 1.19rem;
+    }
+
+    .event-pill span {
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 0.6rem;
+      color: #1b0933;
+      font-weight: 350;
+    }
+
+    .event-pill__divider {
+      width: 1px;
+      height: 44px;
+      background: rgba(58, 1, 122, 0.35);
+    }
+
+    /* ================= SCROLLER ================= */
+    .hero-scroller {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      height: 520px;
+      overflow: hidden;
+      margin-left: 2.4rem;
+      width: 95%;
+    }
+
+    .scroll-col {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-track {
+      display: flex;
+      flex-direction: column;
+      animation: scrollUp 8s linear infinite;
+    }
+
+    .scroll-col:nth-child(2) .scroll-track {
+      animation-duration: 7s;
+    }
+
+    .scroll-col:nth-child(3) .scroll-track {
+      animation-duration: 8s;
+    }
+
+    .scroll-track img {
+      width: 100%;
+      height: 312px;
+      object-fit: cover;
+      border-radius: 999px;
+      margin-bottom: 1.8rem;
+    }
+
+    @keyframes scrollUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+
+    /* ================= HERO FORM ================= */
+    .hero-form {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1.3rem;
+      border-radius: 18px;
+      width: 90%;
+      margin-left: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(7px);
+    }
+
+    .hero-form h3 {
+      margin-bottom: 1.2rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .hero-form input {
+      width: 100%;
+      padding: 0.59rem 0.8rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(218, 217, 217, 0.12);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .hero-form input:nth-of-type(3) {
+      padding-top: 0.9rem;
+      padding-bottom: 3.0rem;
+    }
+
+    .hero-form input::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* SUBMIT BUTTON */
+    .submit-btn {
+      display: inline-flex;
+      border: 2px solid white;
+      border-radius: 2px;
+      overflow: hidden;
+      font-size: 0.4rem;
+      text-decoration: none;
+      font-weight: 400;
+      margin-top: 1.2rem;
+      cursor: pointer;
+    }
+
+    .submit-btn__icon {
+      background: #fff;
+      color: #6d0a81;
+      width: 42px;
+      display: grid;
+      font-size: 1.2rem;
+      place-items: center;
+    }
+
+    .submit-btn__text {
+      padding: 0.75rem 1.9rem;
+      color: #fff;
+      background: none;
+      font-size: 0.7rem;
+    }
+
+    /* ================= RESPONSIVE - KEEP HORIZONTAL ================= */
+    @media (max-width: 1024px) {
+      .hero-overlay {
+        padding: 1rem 0.5rem;
+        height: auto;
+        min-height: 420px;
+      }
+
+      .hero-grid {
+        /* KEEP HORIZONTAL - just adjust proportions */
+        grid-template-columns: 0.6fr 1fr 0.7fr;
+        gap: 0.5rem;
+        min-width: 100%;
+      }
+
+      /* Left section - smaller on mobile */
+      .hero-left {
+        margin-left: 0;
+        max-width: 100%;
+        min-width: 160px;
+      }
+
+      .hero-left h1 {
+        font-size: 0.75rem;
+      }
+
+      .hero-left h2 {
+        font-size: 1.1rem;
+      }
+
+      .hero-left p {
+        font-size: 0.7rem;
+        margin-top: 0.3rem;
+      }
+
+      /* Event pill - compact */
+      .event-pill {
+        margin-top: 0.8rem;
+        margin-right: 0;
+        gap: 0.4rem;
+        padding: 0.5rem 0.7rem;
+        flex-direction: column;
+      }
+
+      .event-pill__left,
+      .event-pill__right {
+        text-align: center;
+      }
+
+      .event-pill strong {
+        font-size: 0.6rem;
+      }
+
+      .event-pill span {
+        font-size: 0.5rem;
+        margin-top: 0.2rem;
+      }
+
+      .event-pill__divider {
+        width: 50%;
+        height: 1px;
+      }
+
+      /* Scroller - stays in middle, smaller */
+      .hero-scroller {
+        margin-left: 0;
+        width: 100%;
+        height: 380px;
+        gap: 0.4rem;
+      }
+
+      .scroll-track img {
+        height: 200px;
+        margin-bottom: 0.8rem;
+      }
+
+      /* Form - smaller on right */
+      .hero-form {
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 0;
+        padding: 0.8rem;
+        min-width: 180px;
+      }
+
+      .hero-form h3 {
+        font-size: 0.9rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .hero-form input {
+        font-size: 0.65rem;
+        padding: 0.45rem 0.6rem;
+        margin-bottom: 0.35rem;
+      }
+
+      .hero-form input:nth-of-type(3) {
+        padding-top: 0.7rem;
+        padding-bottom: 2rem;
+      }
+
+      .submit-btn {
+        margin-top: 0.6rem;
+      }
+
+      .submit-btn__icon {
+        width: 28px;
+        font-size: 0.9rem;
+      }
+
+      .submit-btn__text {
+        padding: 0.5rem 1rem;
+        font-size: 0.55rem;
+      }
+    }
+
+    /* Extra small screens - still horizontal */
+    @media (max-width: 480px) {
+      .hero-overlay {
+        min-height: 350px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 0.5fr 1fr 0.65fr;
+        gap: 0.3rem;
+      }
+
+      .hero-left {
+        min-width: 120px;
+      }
+
+      .hero-left h1 {
+        font-size: 0.65rem;
+      }
+
+      .hero-left h2 {
+        font-size: 0.95rem;
+      }
+
+      .hero-left p {
+        font-size: 0.6rem;
+      }
+
+      .event-pill {
+        padding: 0.4rem 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .event-pill strong {
+        font-size: 0.5rem;
+      }
+
+      .event-pill span {
+        font-size: 0.45rem;
+      }
+
+      .hero-scroller {
+        height: 320px;
+        gap: 0.3rem;
+      }
+
+      .scroll-track img {
+        height: 160px;
+        margin-bottom: 0.6rem;
+      }
+
+      .hero-form {
+        padding: 0.6rem;
+        min-width: 140px;
+      }
+
+      .hero-form h3 {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-form input {
+        font-size: 0.55rem;
+        padding: 0.4rem 0.5rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .hero-form input:nth-of-type(3) {
+        padding-top: 0.6rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .submit-btn__icon {
+        width: 24px;
+        font-size: 0.8rem;
+      }
+
+      .submit-btn__text {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero-overlay">
+    <div class="hero-grid">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <h1>Discover Gurugram's</h1>
+        <h2>Top 30+ Schools</h2>
+        <p>ALL IN ONE PLACE</p>
+
+        <div class="event-pill">
+          <div class="event-pill__left">
+            <strong>Apparel House,</strong>
+            <span>Sec 44, Gurugram</span>
+          </div>
+          <div class="event-pill__divider"></div>
+          <div class="event-pill__right">
+            <strong>2–3 August 2025</strong>
+            <span>Sat–Sun | 10AM – 6PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE SCROLLER -->
+      <div class="hero-scroller">
+        <div class="scroll-col">
+          <div class="scroll-track">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" alt="School">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="School">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b" alt="School">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" alt="School">
+            <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99" alt="School">
+            <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238" alt="School">
+            <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99" alt="School">
+          </div>
+        </div>
+
+        <div class="scroll-col">
+          <div class="scroll-track">
+            <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99" alt="School">
+            <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238" alt="School">
+            <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99" alt="School">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" alt="School">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="School">
+            <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b" alt="School">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" alt="School">
+          </div>
+        </div>
+
+        <div class="scroll-col">
+          <div class="scroll-track">
+            <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f" alt="School">
+            <img src="https://images.unsplash.com/photo-1609851451108-e937b1f0e45c" alt="School">
+            <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f" alt="School">
+            <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f" alt="School">
+            <img src="https://images.unsplash.com/photo-1609851451108-e937b1f0e45c" alt="School">
+            <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f" alt="School">
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <form class="hero-form">
+        <h3>Enquire Now</h3>
+        <input type="text" placeholder="Parent's Name">
+        <input type="tel" placeholder="Phone Number">
+        <input type="text" placeholder="Which grade are you looking for?">
+        
+        <a class="submit-btn" href="#">
+          <span class="submit-btn__icon">↗</span>
+          <span class="submit-btn__text">SUBMIT</span>
+        </a>
+      </form>
+
+    </div>
+  </section>
+
+</body>
+</html>
